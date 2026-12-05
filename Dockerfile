@@ -2,9 +2,10 @@ FROM eclipse-temurin:21-jdk
 
 WORKDIR /app
 
-COPY backend/Server.java /app/Server.java
-COPY lib /app/lib
+COPY backend/Server.java .
 
-RUN javac -cp "/app/lib/*" Server.java
+RUN javac Server.java
 
-CMD ["java", "-cp", ".:/app/lib/*", "Server"]
+EXPOSE 10000
+
+CMD ["java", "Server"]

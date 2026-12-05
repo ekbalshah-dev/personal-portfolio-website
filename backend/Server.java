@@ -40,10 +40,10 @@ public class Server {
         server.createContext("/contact", exchange -> {
 
     // CORS
-    exchange.getResponseHeaders().add(
-        "Access-Control-Allow-Origin",
-        "*"
-    );
+   exchange.getResponseHeaders().set(
+    "Access-Control-Allow-Origin",
+    "https://ekbalshah-dev.github.io"
+);
 
     exchange.getResponseHeaders().add(
         "Access-Control-Allow-Methods",
@@ -71,7 +71,15 @@ public class Server {
         BufferedReader reader =
                 new BufferedReader(new InputStreamReader(inputStream));
 
-        String data = reader.readLine();
+        StringBuilder requestBody = new StringBuilder();
+
+String line;
+
+while ((line = reader.readLine()) != null) {
+    requestBody.append(line);
+}
+
+String data = requestBody.toString();
 
         String[] fields = data.split("&");
 
@@ -154,9 +162,13 @@ exchange.getResponseBody().close();
     String apiKey = System.getenv("RESEND_API_KEY");
     String receiverEmail = System.getenv("RECEIVER_EMAIL");
 
-    if (apiKey == null || receiverEmail == null) {
-        throw new IllegalStateException("Email configuration is missing.");
-    }
+  if (apiKey == null || apiKey.isBlank() ||
+    receiverEmail == null || receiverEmail.isBlank()) {
+
+    throw new IllegalStateException(
+        "Email configuration is missing."
+    );
+}
 
     String jsonBody = """
         {
