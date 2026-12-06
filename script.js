@@ -52,7 +52,7 @@ document.addEventListener("DOMContentLoaded", () => {
         encodeURIComponent(msg);
 
       // Send data to Java backend
-      fetch("/contact", {
+      fetch("https://personal-portfolio-website-u6na.onrender.com/contact", {
         method: "POST",
         headers: {
           "Content-Type": "application/x-www-form-urlencoded",
